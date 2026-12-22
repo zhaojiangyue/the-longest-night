@@ -93,7 +93,7 @@ const GIFT = {
   ask: 'This letter is sealed. When is your birthday?',
 };
 
-GIFT.sealed = {"s": "AZwKcaWwBHBgML2WMyz0QA==", "i": "fMiIed2be8kxZch3", "n": 300000, "c": "QTeUs4n2F4lEf4LJygEox1BfqFE/2dcqI2qcBVSSfd5l+acWDlStJukVtMnkfyUcmWuvN9de+9fdBL9OCwd4jPyj6hGTnHe7wz20WIaSTxj70nlDMuIs+yP7EQMNt97+jK0mageMiR8P5vYhvHPhwZlf9LyHDZ/VzomFjvxPFfFxyHykvOMvCRILyx8+fKdz25XAJM+4RL1ujkN2rwUXTTrzFUOEZy3VQdbMWUhbVSLjDgpWbsrB7bqqKXnpf1E40svQL47kMr2MLQeu8gLmzmNb2Jd/ZmbDbOlCrcg0GhJhps/JKcVGsijvLXYcoqUsKlrJBqfd5Rl5t0eK8UuEYpAek2Oz/f52D/M="};
+GIFT.sealed = {"s": "waAcSNNHIdchkOi8rlFOSA==", "i": "bAt4HNsMr369uMF3", "n": 300000, "c": "iHj3cadGonKuafJzvUjdxLheUIdSvM62C620cfUeeUvaodUesCOOuCydoNcOWyno6fbT2B+eroKPkRqH2PbIAYQx2hhv4r2ILcYCjEkaub4V37t40RfSRJAVxOkKdrT2KJx9+TXnOLu9MWM7aNAD9Pwyo3Rih8XEWMEgDhNEK+bFBL2PO0QP+HUxEXpIoi11NNXetVzEypoSG8tiuQpZytilb/RYJC6bn4jpKfQ1Hl1lb7xBdkjCFqvM/5pN1drdXifm4cXtpGsCueUwrameUSLyVXSPmERGawM8wBHsDLRekOtKZHQKDgTFAXn/tsHehDfG/Q0KWeAAOuvcjIuPN5/SIaDzYZvYUO8="};
 
 </script>
 <script>
@@ -588,7 +588,7 @@ async function chStreet() {
   ctl = walk; honkBtn(true); await until(() => goose.x > 860); W.rabbit = 0; hint('');
   await reach(POS.flower - 8); await look('flower');
   Object.assign(rab, { x: 1700, dir: -1, flour: 1 }); W.rabbit = 1; ctl = walk; honkBtn(true); await until(() => goose.x > POS.flour - 230); go(rab, POS.flour + 20, 330); await reach(POS.flour - 70); await until(() => !movers.size); face(rab, goose); mark('flour');
-  await say('r', 'Oh! Goose! Outside! Where you are!'); await say('g', 'Why are your ears white?'); await say('r', 'New shampoo.'); await say('g', 'It\'s on your nose.'); await say('r', 'It\'s very thorough.');
+  await say('r', 'Oh! ' + GIFT.her + '! Outside! Where you are!'); await say('g', 'Why are your ears white?'); await say('r', 'New shampoo.'); await say('g', 'It\'s on your nose.'); await say('r', 'It\'s very thorough.');
   ctl = walk; honkBtn(true); await until(() => goose.x > 1500); W.rabbit = 0; W.bakeryRab = 1.6; await reach(POS.bakery - 128); sfx.whoosh(); W.bakeryRab = 0.12; mark('bakery');
   goose.back = 1; await say('g', 'Hello, Bear. Are those... ears?'); await say('bear', 'Carrots.'); await say('g', 'They moved.'); await say('bear', 'Very fresh carrots.'); await look('bakery'); rec.pop();
   ctl = walk; honkBtn(true); await until(() => goose.x > 2010); W.bakeryRab = 0; W.phoneRab = 1; dusk = 0.45; await reach(POS.phone - 84); mark('phone');
@@ -714,7 +714,7 @@ async function chSneakA() {
   set('street'); W0(); dusk = 0.4; hud(Math.max(hour + 0.8, 11.4)); music('sneak'); Object.assign(rab, { flour: 1, pj: st.gag.pj, bags: 1 }); camX = camTo = 260; caption('That\'s her. Walking just the way she walked.', 4);
   await sneak({ list: cut('shed', 'flour'), dir: 1, from: 230, notes: ['flower'], glance: 0, stop: (k, passed, dist) => k === 'flower' ? t => st.noted.flower && passed() && rab.x > POS.flour + 10 : null, end: () => rab.x > POS.flour + 4 && st.noted.flower });
   // they meet, exactly as before
-  sfx.gasp(); rab.dir = -1; zoomTo = 1; goose.back = 0; const f = go(goose, POS.flour - 70, 190); camTo = POS.flour - 20; await f; await think('r', 'Not here! She\'s here! Say hello like a person.'); await say('r', 'Oh! Goose! Outside! Where you are!'); await say('g', 'Why are your ears white?'); await think('r', 'It\'s flour. Everything is flour.'); await say('r', 'New shampoo.'); await say('g', 'It\'s on your nose.'); await say('r', 'It\'s very thorough.'); await black(1);
+  sfx.gasp(); rab.dir = -1; zoomTo = 1; goose.back = 0; const f = go(goose, POS.flour - 70, 190); camTo = POS.flour - 20; await f; await think('r', 'Not here! She\'s here! Say hello like a person.'); await say('r', 'Oh! ' + GIFT.her + '! Outside! Where you are!'); await say('g', 'Why are your ears white?'); await think('r', 'It\'s flour. Everything is flour.'); await say('r', 'New shampoo.'); await say('g', 'It\'s on your nose.'); await say('r', 'It\'s very thorough.'); await black(1);
 }
 async function chBakery() {
   set('street', { cam: POS.bakery - 30, zoom: portrait ? 1.25 : 1.2 }); W0(); W.goose = 0; dusk = 0.42; hud(Math.max(hour + 0.4, 14)); music('snow'); W.bakeryRab = 1.7; await black(0);
