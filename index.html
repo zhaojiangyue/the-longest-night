@@ -61,6 +61,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 #letter .dear{font-size:27px;font-weight:bold}#letter .sign{font-size:25px;font-style:italic;text-align:right}
 #letter .ps{border-top:2px dashed #c9b79a;padding-top:1em}#letter .date{margin:0;text-align:center;font-size:16px;color:#7a6a58}
 #letter img{width:100%;display:block;margin:0 0 1.2em;border:8px solid #fff;outline:1px solid #e3d5bd}
+#key{display:block;width:100%;font:inherit;color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:12px;padding:10px 14px;margin:0 0 14px;user-select:text;-webkit-user-select:text}#open{display:block;margin:0 auto 12px;padding:10px 28px;background:#ffd35e;border:3px solid var(--ink);border-radius:16px;font-weight:bold;box-shadow:0 4px 0 var(--ink)}#no{min-height:1.6em;text-align:center;font-style:italic}
 #again{display:block;margin:0 auto}
 @keyframes up{from{opacity:0;translate:0 40px}}
 @media (max-height:480px){#title h1{top:6%}#title h1 span{display:inline}#say{min-height:84px;font-size:18px;padding:20px 20px 12px}#cap{top:14px;font-size:19px}.card canvas{max-width:78px}#pick h2{margin-bottom:6px}.cards{margin-bottom:10px}#hint{bottom:26px}#btns .big{padding:14px;font-size:22px}#btns.pad{gap:5px;width:220px}#btns.pad button{padding:4px 0}}
@@ -80,20 +81,19 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 <script>
 // ============================================================
 //  THE PERSONAL PART. Change the words between the quotes.
+//  His letter is NOT here: it is in src/letter.json, and the build locks it.
 // ============================================================
 const GIFT = {
-  her: 'Goose',                 // her name, or what he calls her
+  her: 'GaGaGa',                // what he calls her
   him: 'Rabbit',                // his name, or what she calls him
   excuse: '',                   // the habit she teases him about, in his words, e.g. "I was going to start on Monday."
-  dear: '',                     // how the letter begins; empty = "Dear Goose,"
-  letter: [
-    '[His message goes here. Two honest sentences are enough.]',
-  ],
+  dear: '',                     // how the letter begins; empty = "Dear GaGaGa,"
   signed: '',                   // empty = his name
-  present: '',                  // e.g. "P.S. Look under the blue blanket."
-  photos: [],                   // photos are added by the build
   date: 'December 21',
+  ask: 'This letter is sealed. When is your birthday?',
 };
+
+GIFT.sealed = {"s": "AZwKcaWwBHBgML2WMyz0QA==", "i": "fMiIed2be8kxZch3", "n": 300000, "c": "QTeUs4n2F4lEf4LJygEox1BfqFE/2dcqI2qcBVSSfd5l+acWDlStJukVtMnkfyUcmWuvN9de+9fdBL9OCwd4jPyj6hGTnHe7wz20WIaSTxj70nlDMuIs+yP7EQMNt97+jK0mageMiR8P5vYhvHPhwZlf9LyHDZ/VzomFjvxPFfFxyHykvOMvCRILyx8+fKdz25XAJM+4RL1ujkN2rwUXTTrzFUOEZy3VQdbMWUhbVSLjDgpWbsrB7bqqKXnpf1E40svQL47kMr2MLQeu8gLmzmNb2Jd/ZmbDbOlCrcg0GhJhps/JKcVGsijvLXYcoqUsKlrJBqfd5Rl5t0eK8UuEYpAek2Oz/f52D/M="};
 
 </script>
 <script>
@@ -136,7 +136,7 @@ addEventListener('contextmenu', e => e.preventDefault());
 addEventListener('click', audioOn); document.addEventListener('visibilitychange', () => { inp.down = false; inp.key = 0; if (AC) document.hidden ? AC.suspend() : AC.resume(); });
 addEventListener('keydown', e => {
   if (e.repeat) return; audioOn();
-  if (e.target.closest && e.target.closest('button')) return;
+  if (e.target.closest && e.target.closest('button,input')) return;
   if (e.key === 'ArrowLeft') inp.key = -1; else if (e.key === 'ArrowRight') inp.key = 1;
   else if (e.key === 'h' || e.key === 'H') { if (honkFn) honkFn(); }
   else if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); inp.down = true; if (tapFn) tapFn(VW / 2); return; }
@@ -759,10 +759,36 @@ async function chParty() {
   if (st.gag.pj) await say('g', 'Why are you in your pyjamas?'), await say('r', 'I ran out of day.'); if (st.gag.snack) await say('g', 'There\'s a bite in the cake.'), await say('r', 'Quality control.'); if (st.gag.tidy) await say('fox', 'Everything is labelled. I found the flowers IMMEDIATELY.'); if (st.gag.boat) await say('r', 'Also, I can build a boat now. Ask me about it later.');
   if (st.gag.speech) { await say('r', 'I prepared a speech. Eleven pages.'); sfx.puff(); puff(60, -60, 24, '#fff', { v: 120, g: 200, r: 2, sq: 1 }); await wait(0.7); await say('r', '...I dropped it.'); }
   await say('g', 'I thought you forgot.'); music(null); await wait(0.7); await say('r', GIFT.excuse || 'I start late. You know I start late.'); await say('r', 'I didn\'t forget.'); await wait(0.3); await say('r', 'I just... didn\'t start.'); await wait(0.6); goose.wing = 1; await go(rab, -28, 90); word('\u2665', -56, -170, '#ff8fa8', 40); await wait(1.2); goose.wing = 0;
-  H.candles = 3; H.friends = 2; music('birthday'); caption('Happy birthday, ' + GIFT.her, 12); const tEnd = T + 17; await until(() => T > tEnd || (mus === null && T > tEnd - 12)); caption(''); H.friends = 1; await say('r', 'Make a wish. Then honk.'); hint('HONK the candles out'); honkBtn(() => { if (T < honkT) return; honk(); if (H.candles > 0) { H.candles--; puff(-11 + H.candles * 11, -150, 7, 'rgba(255,255,255,.7)', { v: 30, l: 1.5 }); } }); await until(() => H.candles === 0); honkBtn(false); hint(''); await wait(0.5); puff(0, -240, 70, ['#e85d75', '#f2c14e', '#6fc3d6', '#b48be0', '#8ccf8a'], { v: 220, g: 150, l: 2.4, sq: 1 }); H.friends = 2; music(['slow', 'bouncy', 'moony'][st.pick.record]); await wait(2.4); await black(1, 1.6); await letter();
+  H.candles = 3; H.friends = 2; music('birthday'); caption('Happy birthday, ' + GIFT.her, 12); const tEnd = T + 17; await until(() => T > tEnd || (mus === null && T > tEnd - 12)); caption(''); H.friends = 1; await say('r', 'Make a wish. Then honk.'); hint('HONK the candles out'); honkBtn(() => { if (T < honkT) return; honk(); if (H.candles > 0) { H.candles--; puff(-11 + H.candles * 11, -150, 7, 'rgba(255,255,255,.7)', { v: 30, l: 1.5 }); } }); await until(() => H.candles === 0); honkBtn(false); hint(''); await wait(0.5); puff(0, -240, 70, ['#e85d75', '#f2c14e', '#6fc3d6', '#b48be0', '#8ccf8a'], { v: 220, g: 150, l: 2.4, sq: 1 }); H.friends = 2; music(['slow', 'bouncy', 'moony'][st.pick.record]); await wait(2.4); await say('r', 'What did you wish for?'); await say('g', 'Butterfly.'); await say('r', '...A butterfly?'); goose.wing = 1; await say('g', 'The STROKE. I want to learn it with you.'); goose.wing = 0; await say('r', 'Butterfly, then. And the flip turn.'); await say('g', 'AND the flip turn.'); await wait(1); await black(1, 1.6); await letter();
+}
+// Her birthday in any usual form becomes MMDD: 12/21, 21.12, Dec 21, 1221, December 21st, with or without a year.
+function mmdd(s) {
+  s = s.toLowerCase(); const m = 'jan feb mar apr may jun jul aug sep oct nov dec'.split(' ').findIndex(w => s.includes(w)) + 1; let n = s.match(/\d+/g) || [];
+  if (n.length === 1 && n[0].length === 8) n = +n[0].slice(0, 4) > 1300 ? [n[0].slice(4, 6), n[0].slice(6)] : [n[0].slice(0, 2), n[0].slice(2, 4)];
+  if (n.length === 1 && n[0].length === 4 && !m) n = [n[0].slice(0, 2), n[0].slice(2)];
+  n = n.filter(x => x.length < 3).map(Number); let a = m || n[0], b = m ? n[0] : n[1]; if (a > 12) [a, b] = [b, a];
+  return a && b ? String(a).padStart(2, '0') + String(b).padStart(2, '0') : '';
+}
+async function unseal(word) {
+  const by = t => Uint8Array.from(atob(t), c => c.charCodeAt(0)), S = GIFT.sealed, C = crypto.subtle;
+  const k = await C.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: by(S.s), iterations: S.n }, await C.importKey('raw', new TextEncoder().encode(word), 'PBKDF2', false, ['deriveKey']), { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+  return JSON.parse(new TextDecoder().decode(await C.decrypt({ name: 'AES-GCM', iv: by(S.i) }, k, by(S.c))));
+}
+let opened = null;
+function openLetter(d, p) {
+  return new Promise(r => {
+    p.innerHTML = '<form><p class="dear"></p><p><label for="key"></label></p><input id="key" autocomplete="off" autocapitalize="off" placeholder="month and day"><button id="open">Open</button><p id="no" role="status"></p></form>';
+    p.querySelector('.dear').textContent = GIFT.dear || `Dear ${GIFT.her},`; p.querySelector('label').textContent = GIFT.ask; $('again').style.display = 'none'; d.className = 'on';
+    p.querySelector('form').onsubmit = async e => {
+      e.preventDefault(); const w = mmdd($('key').value); $('no').textContent = '';
+      if (!(window.crypto && crypto.subtle)) { $('no').textContent = 'This only opens from the web link.'; return; }
+      if (w) try { opened = await unseal(w); $('key').blur(); $('again').style.display = ''; d.className = ''; d.scrollTop = 0; r(); return; } catch (x) {}
+      $('no').textContent = w ? 'Not that day. Try again?' : 'A month and a day, like 3/14.';
+    };
+  });
 }
 async function letter() {
-  const d = $('letter'), p = d.querySelector('.p'); p.innerHTML = ''; const add = (t, c, tag = 'p') => { const e = document.createElement(tag); e.textContent = t; if (c) e.className = c; p.appendChild(e); }; add(GIFT.dear || `Dear ${GIFT.her},`, 'dear'); for (const s of GIFT.photos || []) { const i = document.createElement('img'); i.src = s; i.alt = ''; p.appendChild(i); } for (const l of GIFT.letter) add(l); add(GIFT.signed || GIFT.him, 'sign'); if (GIFT.present) add(GIFT.present, 'ps'); add(GIFT.date || 'December 21', 'date'); d.className = 'on'; localStorageSafe(() => localStorage.removeItem('longest-night')); await new Promise(r => { $('again').onclick = r; }); d.className = ''; music(null); Object.assign(st, { pick: { flower: 0, bakery: 0, record: 0, lantern: 0, pond: 0 }, gag: {}, rec: null, noted: {}, caught: 0 }); hour = 7; replay = true; fadeTo = 0; fadeSp = 1; setTimeout(title, 0);
+  const d = $('letter'), p = d.querySelector('.p'); if (!opened) await openLetter(d, p); p.innerHTML = ''; const add = (t, c, tag = 'p') => { const e = document.createElement(tag); e.textContent = t; if (c) e.className = c; p.appendChild(e); }; add(GIFT.dear || `Dear ${GIFT.her},`, 'dear'); for (const s of opened.photos || []) { const i = document.createElement('img'); i.src = s; i.alt = ''; p.appendChild(i); } for (const l of opened.letter) add(l); add(GIFT.signed || GIFT.him, 'sign'); if (opened.present) add(opened.present, 'ps'); add(GIFT.date || 'December 21', 'date'); d.className = 'on'; localStorageSafe(() => localStorage.removeItem('longest-night')); await new Promise(r => { $('again').onclick = r; }); d.className = ''; music(null); Object.assign(st, { pick: { flower: 0, bakery: 0, record: 0, lantern: 0, pond: 0 }, gag: {}, rec: null, noted: {}, caught: 0 }); hour = 7; replay = true; fadeTo = 0; fadeSp = 1; setTimeout(title, 0);
 }
 const localStorageSafe = f => { try { return f(); } catch (e) { return null; } };
 const CH = [chMorning, chStreet, chBed, chShed, chSneakA, chBakery, chPhone, chSneakB, chSneakC, chParty];
